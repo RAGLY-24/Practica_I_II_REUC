@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/template :: layout(content=~{::content})}">
+<head>
+    <title>Lista de Categorías</title>
+</head>
+<body>
+
+<section th:fragment="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="main-card mb-3 card">
+                <div class="card-header">
+                    Mis Categorías
+                    <div class="btn-actions-pane-right">
+                        <a th:href="@{/categorias/nuevo}" class="btn-wide btn btn-success">Nueva Categoría</a>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="align-middle mb-0 table table-borderless table-striped table-hover">
+                        <thead>
+                        <tr>
+                            <th class="text-center">#</th>
+                            <th>Nombre</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="categoria : ${categorias}">
+                            <td class="text-center text-muted" th:text="${categoria.id}"></td>
+                            <td th:text="${categoria.nombre}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/categorias/editar/{id}(id=${categoria.id})}" class="btn btn-primary btn-sm">Editar</a>
+                                <a th:href="@{/categorias/eliminar/{id}(id=${categoria.id})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar esta categoría?');">Eliminar</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer" th:if="${#lists.isEmpty(categorias)}">
+                    <p>Aún no tienes categorías registradas. ¡Crea una nueva!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

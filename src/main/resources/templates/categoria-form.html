@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/template :: layout(content=~{::content})}">
+<head>
+    <title>Formulario de Categoría</title>
+</head>
+<body>
+
+<section th:fragment="content">
+    <div class="main-card mb-3 card">
+        <div class="card-body">
+            <h5 class="card-title" th:if="${categoria.id == null}">Nueva Categoría</h5>
+            <h5 class="card-title" th:unless="${categoria.id == null}">Editar Categoría</h5>
+
+            <form th:action="@{/categorias/guardar}" th:object="${categoria}" method="post">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="position-relative form-group">
+                    <label for="nombre" class="">Nombre</label>
+                    <input name="nombre" id="nombre" placeholder="Escribe el nombre de la categoría" type="text" class="form-control" th:field="*{nombre}" required>
+                </div>
+
+                <button type="submit" class="mt-2 btn btn-success">Guardar</button>
+                <a th:href="@{/categorias}" class="mt-2 btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
